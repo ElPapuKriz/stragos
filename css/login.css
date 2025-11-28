@@ -1,0 +1,347 @@
+/* --- Variables de Color de S'Tragos --- */
+:root {
+    --color-stragos-main: #8a1117; /* Rojo principal (Guinda) */
+    --color-stragos-hover: #a41e22; /* Rojo para hover */
+    --color-stragos-dark: #300808; 
+    --color-text-primary: #333;
+    --color-text-secondary: #666;
+    --color-border-light: #e0e0e0;
+    --color-input-bg: #f9f9f9;
+
+    /* Nuevas variables para el fondo dinámico */
+    --bg-color-start: #1a0808; /* Casi negro, muy oscuro para contraste */
+    --bg-color-mid: #5a0b12;   /* Un guinda oscuro, más profundo */
+    --bg-color-end: #8a1117;   /* Tu color principal */
+    --blob-color-1: rgba(138, 17, 23, 0.7); /* Guinda semi-transparente */
+    --blob-color-2: rgba(48, 8, 8, 0.8);   /* Rojo oscuro casi negro */
+    --blob-color-3: rgba(164, 30, 34, 0.6); /* Rojo más vivo semi-transparente */
+}
+
+/* --- Reinicio Básico y Fondo General --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #ffffff; 
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* 💥 CORRECCIÓN 2: Oculta la barra de desplazamiento */
+    overflow: hidden; 
+}
+
+header {
+    width: 100%;
+    /* 💥 CORRECCIÓN 1: Elimina el espacio blanco superior */
+    padding: 0; 
+    height: 0;
+    z-index: 10;
+}
+
+/* --- Main Background y Contenido Central (Fondo Dinámico) --- */
+#main-login-background {
+    flex-grow: 1; 
+    min-height: 100vh; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    background: linear-gradient(135deg, var(--bg-color-start) 0%, var(--bg-color-mid) 50%, var(--bg-color-end) 100%);
+    position: relative;
+    overflow: hidden; 
+    padding: 20px;
+}
+
+/* Elementos para el efecto de "blob" o formas animadas (::before y ::after) */
+#main-login-background::before,
+#main-login-background::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%; 
+    filter: blur(80px); 
+    opacity: 0.6; 
+    z-index: 1; 
+}
+
+#main-login-background::before {
+    background-color: var(--blob-color-1);
+    width: 300px;
+    height: 300px;
+    top: -100px;
+    left: -100px;
+    animation: moveBlob1 15s infinite alternate ease-in-out;
+}
+
+#main-login-background::after {
+    background-color: var(--blob-color-2);
+    width: 400px;
+    height: 400px;
+    bottom: -150px;
+    right: -150px;
+    animation: moveBlob2 18s infinite alternate-reverse ease-in-out;
+}
+
+/* --- Tarjeta de Login (Flotante) --- */
+#login-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1), 0 0 8px rgba(0, 0, 0, 0.03); 
+    text-align: center;
+    max-width: 420px;
+    width: 90%;
+    position: relative;
+    z-index: 20; 
+    transform: translateY(-20px);
+}
+
+/* --- CONTENEDOR DEL LOGO (EFECTO LUZ GUINDA CONSTANTE) --- */
+#card-header-icon {
+    background: white; 
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: -50px auto 10px auto; 
+    overflow: hidden; 
+    border: 3px solid #ffffff;
+    
+    /* DINAMISMO: El efecto de luz constante */
+    box-shadow: 
+        0 0 0 4px rgba(138, 17, 23, 0.4), 
+        0 5px 20px rgba(138, 17, 23, 0.6), 
+        0 0 15px var(--color-stragos-main); 
+    
+    /* Pequeña animación de escala para que "respire" */
+    animation: scale-pulse 3s infinite ease-in-out;
+}
+
+#card-header-icon img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+#login-card h1 {
+    font-size: 1.8em;
+    margin-top: 20px; 
+    margin-bottom: 10px;
+    color: var(--color-text-primary);
+}
+
+#card-description {
+    font-size: 0.95em;
+    color: var(--color-text-secondary);
+    margin-bottom: 30px;
+}
+
+/* --- Formulario y Grupos de Input --- */
+#login-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+div[id^="input-group-"] {
+    position: relative;
+    text-align: left;
+}
+
+/* Estilo general para los iconos IZQUIERDOS (candado/usuario) */
+div[id^="input-group-"] i {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+    font-size: 1.1em;
+    transition: color 0.3s ease;
+}
+
+/* Estilo general para todos los inputs */
+div[id^="input-group-"] input {
+    width: 100%;
+    padding: 14px 18px 14px 50px; 
+    border: 1px solid var(--color-border-light);
+    border-radius: 12px;
+    font-size: 1em;
+    background-color: var(--color-input-bg);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* REGLA CLAVE: Padding derecho para el icono del ojo */
+#input-group-password input {
+    padding: 14px 50px 14px 50px; 
+}
+
+/* --- Icono ojo para mostrar/ocultar contraseña (Oculto por defecto) --- */
+#togglePassword {
+    left: auto; 
+    right: 18px;
+    position: absolute; 
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--color-text-secondary); 
+    font-size: 1.1em;
+    transition: color 0.3s ease, opacity 0.3s ease; 
+    z-index: 25; 
+    opacity: 0;             
+    pointer-events: none;   
+}
+
+#togglePassword:hover {
+    color: var(--color-stragos-main);
+}
+/* ----------------------------------------------------------------------------- */
+
+
+/* INPUT FOCUS (Glow más Rojizo/Guinda) */
+div[id^="input-group-"] input:focus {
+    border-color: var(--color-stragos-main);
+    /* DINAMISMO: Sombra de focus más prominente */
+    box-shadow: 0 0 0 4px rgba(138, 17, 23, 0.35); 
+    outline: none;
+}
+
+div[id^="input-group-"] input:focus + i {
+    color: var(--color-stragos-main);
+}
+
+#forgot-password-link {
+    text-align: right;
+    display: block;
+    margin-top: -10px;
+    margin-bottom: 20px;
+    color: var(--color-stragos-main);
+    text-decoration: none;
+    font-size: 0.9em;
+    transition: color 0.3s ease;
+}
+
+#forgot-password-link:hover {
+    color: var(--color-stragos-dark);
+    text-decoration: underline;
+}
+
+/* --- Botón Principal de Iniciar Sesión (CON PULSO CONSTANTE) --- */
+#submit-button {
+    background: var(--color-stragos-main);
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    /* DINAMISMO: Aplicamos la animación de pulso constante */
+    animation: pulse-shadow 2.5s infinite ease-in-out; 
+    box-shadow: 0 5px 15px rgba(138, 17, 23, 0.3); /* Sombra base para el pulso */
+}
+
+#submit-button:hover {
+    background-color: var(--color-stragos-dark);
+    transform: translateY(-2px) scale(1.01); 
+    animation: pulse-shadow-fast 1.5s infinite ease-in-out; /* Una animación de pulso más rápida en hover */
+}
+
+
+/* --- ENLACE DE REGISTRO SIMPLE --- */
+#register-text {
+    font-size: 0.9em;
+    color: var(--color-text-secondary);
+    margin-top: 10px;
+}
+
+#register-link {
+    color: var(--color-stragos-main);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+#register-link:hover {
+    color: var(--color-stragos-dark);
+    text-decoration: underline;
+}
+
+
+/* --- Media Queries (Responsividad) --- */
+@media (max-width: 768px) {
+    #login-card {
+        padding: 30px;
+        width: 95%;
+        max-width: 380px;
+    }
+    
+    #card-header-icon {
+        width: 70px;
+        height: 70px;
+        margin: -40px auto 20px auto;
+    }
+}
+
+/* --- KEYFRAMES (Animaciones Dinámicas) --- */
+
+/* 1. Movimiento de Blobs para el Fondo */
+@keyframes moveBlob1 {
+    0% { transform: translate(0, 0) scale(1); }
+    30% { transform: translate(50px, 80px) scale(1.1); }
+    70% { transform: translate(-30px, -60px) scale(0.9); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes moveBlob2 {
+    0% { transform: translate(0, 0) scale(1); }
+    40% { transform: translate(-70px, -40px) scale(0.95); }
+    80% { transform: translate(60px, 20px) scale(1.05); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+/* 2. Animación de pulso para el botón */
+@keyframes pulse-shadow {
+    0% {
+        box-shadow: 0 5px 15px rgba(138, 17, 23, 0.3);
+    }
+    50% {
+        box-shadow: 0 5px 25px rgba(138, 17, 23, 0.6); /* Más intenso */
+    }
+    100% {
+        box-shadow: 0 5px 15px rgba(138, 17, 23, 0.3);
+    }
+}
+
+/* 3. Animación de pulso más rápida para el hover del botón */
+@keyframes pulse-shadow-fast {
+    0% {
+        box-shadow: 0 5px 15px rgba(138, 17, 23, 0.4);
+    }
+    50% {
+        box-shadow: 0 5px 22px rgba(138, 17, 23, 0.7); /* Aún más intenso */
+    }
+    100% {
+        box-shadow: 0 5px 15px rgba(138, 17, 23, 0.4);
+    }
+}
+
+/* 4. Animación para el logo (pequeño pulso de escala) */
+@keyframes scale-pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.03); /* Ligeramente más grande */
+    }
+    100% {
+        transform: scale(1);
+    }
+}

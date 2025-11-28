@@ -1,0 +1,30 @@
+#sliderPrincipal {
+    position: relative;
+    overflow: hidden;
+    max-width: 100%;
+}
+
+#sliderPrincipal .inner {
+    display: flex;
+    transition: transform .4s ease;
+}
+
+#sliderPrincipal img {
+    width: 100%;
+    flex: 0 0 100%;
+    cursor: pointer;
+}
+.btn-prev, .btn-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.35);
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    font-size: 32px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.btn-prev { left: 10px; }
+.btn-next { right: 10px; }

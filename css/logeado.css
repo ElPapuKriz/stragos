@@ -1,0 +1,271 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #fff;
+    color: #333;
+}
+
+
+
+.vendido {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 20px;
+    padding-top: 40px;
+}
+
+section .vendido h1 {
+  font-size: calc(2rem + 1.5vw);
+  color: #000;
+  margin-bottom: 20px;
+  /* Make the heading thinner */
+  font-weight: 300; /* use 100..900 — lower is thinner */
+  -webkit-font-smoothing: antialiased; /* improve thin font rendering */
+  text-rendering: optimizeLegibility;
+}
+
+/* MODIFICADO: Contenedor de promociones */
+.promociones {
+    display: grid;
+    /* CORRECCIÓN: Minmax más pequeño para móviles */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 1200px;
+}
+
+/* MODIFICADO: Tarjeta de promoción */
+.prom {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(255, 0, 0, 0.2);
+    flex-direction: column;
+}
+
+.prom img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto 10px;
+    border-radius: 8px;
+}
+
+.prom .antes_promo {
+
+    text-decoration: line-through;
+    color: #a41e22;
+    font-weight: bold;
+    display: inline;
+    text-align: center;
+
+}
+
+.prom .desp_promo {
+    color: #1ea43a;
+    font-weight: bold;
+    display: inline;
+    text-align: center;
+}
+
+.promociones p {
+    text-align: center;
+    margin: 5px 0;
+    font-size: 0.95em;
+}
+
+.promociones button {
+    background-color: #8a1117;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    display: block;
+    width: 80%;
+    margin: 10px auto;
+}
+
+.promociones button:hover {
+    background-color: #a41e22;
+    transform: scale(1.05);
+}
+
+/* FOOTER PRINCIPAL */
+footer {
+  background-color: #121212; /* negro de fondo */
+  color: #ffffff; /* texto blanco */
+  padding: 40px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  user-select: none;
+      border-top: 4px solid #8a1117; /* Línea superior roja */
+
+}
+
+.footer-logo {
+  flex: 1 1 250px;
+  text-align: center;
+}
+
+.footer-logo img {
+  border-radius: 12px;
+  box-shadow: 0 0 10px #6e0e13;
+  margin-bottom: 15px;
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+}
+
+.footer-iconos a {
+  margin: 0 12px;
+  font-size: 28px;
+  color: #fff;
+}
+
+.footer-info,
+.footer-servicio,
+.footer-atencion,
+.footer-tiendas {
+  flex: 1 1 220px;
+  min-width: 220px;
+}
+
+footer h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #ffffff;
+  border-bottom: 2px solid #dec1a6;
+  padding-bottom: 6px;
+  letter-spacing: 0.03em;
+}
+
+.footer-acerca a,
+.footer-cliente a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  margin-bottom: 10px;
+  transition: color 0.3s ease;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.footer-acerca a:hover,
+.footer-cliente a:hover {
+  color: #f8d8d9;
+  text-decoration: underline;
+}
+
+.numeros p,
+.horarios p,
+.direcciones p {
+  font-size: 0.95rem;
+  color: #ddd;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.direcciones p i {
+  color: #ffffff;
+  min-width: 18px;
+  font-size: 18px;
+}
+
+.direcciones h4 {
+  color: #ffffff;
+  margin-bottom: 12px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.footer-servicio > a img {
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 12px #6e0e13;
+    max-width: 100%;
+    height: auto;
+
+    display: block;
+}
+
+.direcciones iframe {
+  margin-top: 15px;
+  border-radius: 10px;
+  box-shadow: 0 0 12px #6e0e13;
+  width: 100%;
+  max-width: 250px;
+  height: 200px;
+  border: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    footer {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-logo,
+    .footer-info,
+    .footer-servicio,
+    .footer-atencion,
+    .footer-tiendas {
+        flex: none;
+        width: 100%;
+        max-width: 400px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .numeros p,
+    .horarios p,
+    .direcciones p {
+        justify-content: center;
+    }
+    
+    /* Nuevo: Centra la imagen del libro de reclamaciones solo en móviles */
+    .footer-servicio > a img {
+        margin: 20px auto 0 auto;
+    }
+}
+
+/* foter final */
+.footer-final {
+    display: grid;
+    grid-template-rows: 2fr;
+    width: 100%;
+}
+
+.footer-final .mensaje {
+    background-color: black;
+    padding: 20px;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+}
+
+.footer-final .autores {
+    text-align: center;
+}
+
+h3 {
+    color: white;
+}

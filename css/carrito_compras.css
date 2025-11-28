@@ -1,0 +1,542 @@
+/* === RESET Y BASE === */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f2f5;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* === HEADER === */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background-color: #8a1117;
+    color: white;
+    flex-wrap: wrap;
+    gap: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.logo-and-title {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+header img {
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+}
+
+header h2 {
+    font-weight: 700;
+    font-size: 2rem;
+    user-select: none;
+}
+
+/* === BOTONES === */
+.botones {
+    display: flex;
+    gap: 10px;
+}
+
+.botones button,
+.btn_eliminar {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.botones button {
+    background-color: white;
+    color: #a41e22;
+}
+
+.botones button:hover {
+    transform: scale(1.05);
+    background-color: #000;
+    color: #f1ff70;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn_eliminar {
+    background-color: #d9534f;
+    color: white;
+}
+
+.btn_eliminar:hover {
+    background-color: #c9302c;
+    transform: scale(1.07);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.botones a {
+    text-decoration: none;
+}
+
+/* === CONTENEDOR PRINCIPAL === */
+main {
+    margin: 30px auto;
+    padding: 0 15px;
+    max-width: 1200px;
+    height: auto;
+}
+
+/* === TABLA CARRITO === */
+.tabla-container {
+    overflow-x: auto; /* Solo scroll horizontal si es necesario */
+    border: 1px solid #ccc;
+    border-radius: 15px;
+}
+.tabla-carrito {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla-carrito thead {
+    background-color: #8a1117;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+}
+
+.tabla-carrito th,
+.tabla-carrito td {
+    white-space: nowrap;
+    text-align: center;
+    padding: 12px 15px;
+}
+
+.tabla-carrito tbody tr:hover {
+    background-color: #f8f9fa;
+    transition: background-color 0.3s ease;
+}
+
+.tabla-carrito img {
+    border-radius: 8px;
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* === CONTROLES DE CANTIDAD === */
+.cantidad-control {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.cantidad-control button {
+    background-color: #f1ff70;
+    border: none;
+    padding: 8px 16px;
+    font-size: 18px;
+    font-weight: 900;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cantidad-control button:hover {
+    background-color: #dbddb0;
+    box-shadow: 0 0 12px #e3e854;
+}
+
+.cantidad-control input {
+    width: 60px;
+    padding: 8px 10px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    text-align: center;
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.cantidad-control input:focus {
+    outline: none;
+    border-color: #8a1117;
+    box-shadow: 0 0 10px rgba(138, 17, 23, 0.5);
+}
+
+/* === SUBTOTAL Y TOTAL === */
+.subtotal{
+
+    color: #7f0000;
+    font-weight: bold;
+}
+
+.total {
+    color: #7f0000;
+    font-weight: bold;
+}
+
+.fila-total td:last-child {
+    font-size: 1.2rem;
+}
+
+/* === MENSAJE CARRITO VACÍO === */
+.carrito-vacio-mensaje {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #b6b4b4;
+    padding: 30px 20px;
+    background-color: #fff;
+}
+
+/* === MÉTODO DE PAGO === */
+.metodo-pago-container {
+    max-width: 600px;
+    margin: 40px auto 40px;
+    padding: 30px 35px;
+    background-color: #f9eeee;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.metodo-pago-container select {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    border-radius: 8px;
+    background-color: #fdfdfd;
+    margin-bottom: 25px;
+    border: 1px solid #ccc;
+    transition: all 0.3s ease;
+}
+
+.metodo-pago-container select:focus {
+    border-color: #8a1117;
+    box-shadow: 0 0 10px rgba(138, 17, 23, 0.5);
+    outline: none;
+}
+
+.metodo-pago-container select:hover {
+    background-color: #f2eded;
+}
+
+.comprar-btn {
+    padding: 16px 32px;
+    font-size: 17px;
+    font-weight: bold;
+    color: white;
+    background-color: #8a1117;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.comprar-btn:hover {
+    background-color: #6e0e13;
+    transform: scale(1.05);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* === YAPE/PLIN RESPONSIVE === */
+#yape {
+    background: #f8f8f8;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 15px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#yape img {
+    display: block;
+    margin: 0 auto 15px auto;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    max-width: 220px;
+    width: 100%;
+    height: auto;
+}
+
+#yape label {
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+    display: block;
+    text-align: left;
+}
+
+#yape input[type="number"],
+#yape input[type="file"] {
+    width: 95%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #bbb;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+    #yape {
+        padding: 10px;
+        max-width: 98vw;
+    }
+    #yape img {
+        max-width: 150px;
+    }
+    #yape input[type="text"],
+    #yape input[type="file"] {
+        font-size: 14px;
+        padding: 6px;
+    }
+    #yape label {
+        font-size: 15px;
+    }
+}
+/* FOOTER PRINCIPAL */
+footer {
+  background-color: #121212; /* negro de fondo */
+  color: #ffffff; /* texto blanco */
+  padding: 40px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  user-select: none;
+      border-top: 4px solid #8a1117; /* Línea superior roja */
+
+}
+
+.footer-logo {
+  flex: 1 1 250px;
+  text-align: center;
+}
+
+.footer-logo img {
+  border-radius: 12px;
+  box-shadow: 0 0 10px #6e0e13;
+  margin-bottom: 15px;
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+}
+
+.footer-iconos a {
+  margin: 0 12px;
+  font-size: 28px;
+  color: #fff;
+}
+
+.footer-info,
+.footer-servicio,
+.footer-atencion,
+.footer-tiendas {
+  flex: 1 1 220px;
+  min-width: 220px;
+}
+
+footer h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #ffffff;
+  border-bottom: 2px solid #dec1a6;
+  padding-bottom: 6px;
+  letter-spacing: 0.03em;
+}
+
+.footer-acerca a,
+.footer-cliente a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  margin-bottom: 10px;
+  transition: color 0.3s ease;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.footer-acerca a:hover,
+.footer-cliente a:hover {
+  color: #f8d8d9;
+  text-decoration: underline;
+}
+
+.numeros p,
+.horarios p,
+.direcciones p {
+  font-size: 0.95rem;
+  color: #ddd;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.direcciones p i {
+  color: #ffffff;
+  min-width: 18px;
+  font-size: 18px;
+}
+
+.direcciones h4 {
+  color: #ffffff;
+  margin-bottom: 12px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.footer-servicio > a img {
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 12px #6e0e13;
+    max-width: 100%;
+    height: auto;
+
+    display: block;
+}
+
+.direcciones iframe {
+  margin-top: 15px;
+  border-radius: 10px;
+  box-shadow: 0 0 12px #6e0e13;
+  width: 100%;
+  max-width: 250px;
+  height: 200px;
+  border: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    footer {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-logo,
+    .footer-info,
+    .footer-servicio,
+    .footer-atencion,
+    .footer-tiendas {
+        flex: none;
+        width: 100%;
+        max-width: 400px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .numeros p,
+    .horarios p,
+    .direcciones p {
+        justify-content: center;
+    }
+    
+    /* Nuevo: Centra la imagen del libro de reclamaciones solo en móviles */
+    .footer-servicio > a img {
+        margin: 20px auto 0 auto;
+    }
+}
+
+/* foter final */
+.footer-final {
+    display: grid;
+    grid-template-rows: 2fr;
+    width: 100%;
+}
+
+.footer-final .mensaje {
+    background-color: black;
+    padding: 20px;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+}
+
+.footer-final .autores {
+    text-align: center;
+}
+
+h3 {
+    color: white;
+}
+
+/* === MODAL === */
+.modal-compra {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-compra.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal-compra .modal-content {
+    background: #fff;
+    padding: 50px 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25);
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+}
+
+.modal-compra .modal-content h2 {
+    color: #8a1117;
+    margin-bottom: 20px;
+}
+
+.modal-compra .modal-content button {
+    margin-top: 20px;
+    padding: 12px 28px;
+    background: #8a1117;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.modal-compra .modal-content button:hover {
+    background: #6e0e13;
+}
+
+.blur-bg {
+    filter: blur(8px) grayscale(0.2);
+    pointer-events: none;
+    user-select: none;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+    .tabla-carrito {
+        min-width: 650px;
+    }
+}

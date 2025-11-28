@@ -1,0 +1,233 @@
+<?php
+include_once __DIR__ . "/../bd/modelos.php";
+$ruta = "/img/catalogo/";
+$modelo = new modelos();
+$cat_ini = $modelo->obtenerProductos($ruta);
+
+/* [
+
+    [    
+        "id" => 1,
+        "producto" => "MOGAMBO - RON - ARTESANAL",
+        "promocion" => "MOGAMBO - RON - ARTESANAL X 750 ML x 1 Botellas",
+        "precio_antes" =>110.00,
+        "precio_desp" =>69.99,
+        "imagen" => $ruta . "mogambo_original.webp", // CONTINUAR CON ESTE MODELO
+    ],
+    [
+        "id" => 2,
+        "producto" => "MAGNIFIQUE - VODKA",
+        "promocion" => "MAGNIFIQUE - VODKA X 750 ML x 2 Botellas",
+        "precio_antes" =>229.80,
+        "precio_desp" =>99.00,
+                "imagen" => $ruta . "magnifique_vodka.webp",
+    ],
+    [   
+        "id" => 3,
+        "producto" => "PLANTATION - VINTAJE",
+        "promocion" => "PLANTATION - VINTAJE X 750 ML x 2 Botellas",
+        "precio_antes" =>500.00,
+        "precio_desp" =>299.00,
+                "imagen" => $ruta . "plantation_ron_vintage.webp",
+    ],
+    [   
+        "id" => 4,
+        "producto" => "BUFFALO - TRACE - KENTUCKY",
+        "promocion" => "LEOPOLDO - RESERVA X 750 ML x 1 Botellas",
+        "precio_antes" =>250.00,
+        "precio_desp" =>149.00,
+                "imagen" => $ruta . "buffalo_kentucky.webp",
+    ],
+    [
+        "id" => 5,
+        "producto" => "DANZANTES - MESCAL",
+        "promocion" => "DANZANTES - MESCAL X 750 ML x 1 Botellas",
+        "precio_antes" =>350.90 ,
+        "precio_desp" =>229.00,
+                "imagen" => $ruta . "danzantes_mezcal.webp",
+    ],
+    [
+        "id" => 6,
+        "producto" => "PLANTATION - JAMAICA",
+        "promocion" => "PLANTATION - JAMAICA X 750 ML x 1 Botellas",
+        "precio_antes" =>250.00,
+        "precio_desp" =>169.00,
+                "imagen" => $ruta . "plantation_jamaica.webp",
+    ],
+    [
+        "id" => 7,
+        "producto" => "SANTA JULIA - RESERVA",
+        "promocion" => "SANTA JULIA - RESERVA X 750 ML x 5 Botellas",
+        "precio_antes" =>250.90,
+        "precio_desp" =>128.00,
+                "imagen" => $ruta . "santa_julia_reserva.webp",
+    ],
+    [
+        "id" => 8,
+        "producto" => "ALAMBRADO - MALBEC",
+        "promocion" => "ALAMBRADO - MALBEC X 750 ML x 5 Botellas",
+        "precio_antes" =>126.90,
+        "precio_desp" =>100.30,
+                "imagen" => $ruta . "alambrado_malbec.webp",
+    ],
+    [
+        "id" => 9,
+        "producto" => "ZUCARDI - MALBEC",
+        "promocion" => "ALAMBRADO - MALBEC X 750 ML x 5 Botellas",
+        "precio_antes" =>670.90,
+        "precio_desp" =>295.20,
+                "imagen" => $ruta . "zucardi_malbec.webp",
+    ],
+    [
+        "id" => 10,
+        "producto" => "BLACK - WHISKEY",
+        "promocion" => "BLACK - WHISKEY X 750 ML x 1 Botella",
+        "precio_antes" =>187.00,
+        "precio_desp" =>158.00,
+                "imagen" => $ruta . "black_whiskey.webp",
+    ],
+    [
+        "id" => 11,
+        "producto" => "HONEY - BLACK - WHISKEY",
+        "promocion" => "HONEY - BLACK - WHISKEY X 750 ML x 1 Botella",
+        "precio_antes" =>133.00,
+        "precio_desp" =>108.90,
+                "imagen" => $ruta . "honey_black_whiskey.webp",
+    ],
+    [
+        "id" => 12,
+        "producto" => "ANDEAN - WHISKEY",
+        "promocion" => "ANDEAN - WHISKEY X 750 ML x 1 Botella",
+        "precio_antes" =>121.00,
+        "precio_desp" =>69.00,
+                "imagen" => $ruta . "andean_whiskey.webp",
+    ],
+    [
+        "id" => 13,
+        "producto" => "BARREL - BLACK - WHISKEY",
+        "promocion" => "ALAMBRADO - MALBEC X 750 ML x 1 Botella",
+        "precio_antes" =>400.00,
+        "precio_desp" =>349.00,
+                "imagen" => $ruta . "barrel_black_whiskey.webp",
+    ],
+    [
+        "id" => 14,
+        "producto" => "ANDEAN - GIN",
+        "promocion" => "ANDEAN - GIN X 750 ML x 1 Botella",
+        "precio_antes" =>113.00,
+        "precio_desp" =>95.90,
+                "imagen" => $ruta . "andean_gin.webp",
+    ],
+    [
+        "id" => 15,
+        "producto" => "BROCKMANS - GIN",
+        "promocion" => "BROCKMANS - GIN X 750 ML x 1 Botella",
+        "precio_antes" =>300.00,
+        "precio_desp" =>195.00,
+                "imagen" => $ruta . "brockmans_gin.webp",
+    ],
+    [
+        "id" => 16,
+        "producto" => "INTIPALKA - RESERVA - DE - FAMILIA",
+        "promocion" => "INTIPALKA - RESERVA - DE - FAMILIA X 750 ML x 1 Botellas",
+        "precio_antes" =>59.99,
+        "precio_desp" =>49.79,
+                "imagen" => $ruta . "intipalka_reserva_familia.webp",
+    ],
+    [
+        "id" => 17,
+        "producto" => "SAUVIGNON - BLANC",
+        "promocion" => "SAUVIGNON - BLANC X 750 ML x 1 Botella",
+        "precio_antes" =>59.99,
+        "precio_desp" =>23.39,
+                "imagen" => $ruta . "sauvignon_blanc.webp",
+    ],
+    [
+        "id" => 18,
+        "producto" => "MALBEC - MERLOT",
+        "promocion" => "MALBEC - MERLOT X 750 ML x 1 Botellas",
+        "precio_antes" =>36.99,
+        "precio_desp" =>27.74,
+                "imagen" => $ruta . "malbec_merlot.webp",
+    ],
+    [
+        "id" => 19,
+        "producto" => "PIERRE - FERRAND",
+        "promocion" => "PIERRE - FERRAND X 750 ML x 1 Botellas",
+        "precio_antes" =>174.00,
+        "precio_desp" =>119.00,
+                "imagen" => $ruta . "pierre _ferrand.webp",
+    ],
+    [
+        "id" => 20,
+        "producto" => "PEYCHAUDS - BITTERS",
+        "promocion" => "PEYCHAUDS - BITTERS X 750 ML x 1 Botellas",
+        "precio_antes" =>43.000,
+        "precio_desp" =>37.050,
+                "imagen" => $ruta . "peychauds_bitters.webp",
+    ],
+    [
+        "id" => 21,
+        "producto" => "CHIVAS - REGAL",
+        "promocion" => "ALAMBRADO - MALBEC X 750 ML x 1 Botella",
+        "precio_antes" =>2404.00,
+        "precio_desp" =>1649.00,
+                "imagen" => $ruta . "chivas_regal.webp",
+    ],
+    [
+        "id" => 22,
+        "producto" => "CHIVAS - ROYAL",
+        "promocion" => "CHIVAS - ROYAL X 750 ML x 1 Botella",
+        "precio_antes" =>1449.00,
+        "precio_desp" =>698.00,
+                "imagen" => $ruta . "chivas_royal.webp",
+    ],
+    [
+        "id" => 23,
+        "producto" => "ALAMBRADO - MALBEC",
+        "promocion" => "ALAMBRADO - MALBEC X 750 ML x 5 Botella",
+        "precio_antes" =>270.90,
+        "precio_desp" =>148.00,
+                "imagen" => $ruta . "honey_black_whiskey.webp",
+    ],
+    [
+        "id" => 24,
+        "producto" => "PLANTATION - OFTD",
+        "promocion" => "PLANTATION - OFTD X 750 ML x 1 Botella",
+        "precio_antes" =>169.90,
+        "precio_desp" =>149.00,
+                "imagen" => $ruta . "plantation_OFTD.webp",
+    ],
+    [
+        "id" => 25,
+        "producto" => "BLUE - LABEL",
+        "promocion" => "BLUE - LABEL X 750 ML x 1 Botellas",
+        "precio_antes" =>1556.00,
+        "precio_desp" =>949.00,
+                "imagen" => $ruta . "blue_label.webp",
+    ],
+    [
+        "id" => 26,
+        "producto" => "RED - LABEL",
+        "promocion" => "RED - LABEL X 750 ML x 1 Botella",
+        "precio_antes" =>70.000,
+        "precio_desp" =>49.900,
+                "imagen" => $ruta . "red_label.webp",
+    ],
+    [
+        "id" => 27,
+        "producto" => "BLACK - LABEL",
+        "promocion" => "BLACK - LABEL X 750 ML x 1 Botella",
+        "precio_antes" =>161.00,
+        "precio_desp" =>95.00,
+        "imagen" => $ruta . "black_label.webp",
+    ],
+    
+    
+
+
+    
+
+]
+ */
+?>

@@ -1,0 +1,128 @@
+/* ===== Chat - tema rojo y bordes ===== */
+#chat-button {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: #8a1117;      /* rojo S'Tragos */
+    color: #fff;
+    padding: 12px 14px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    box-shadow: 0 6px 18px rgba(138,17,23,0.25);
+    z-index: 9999;
+    border: 2px solid rgba(255,255,255,0.06);
+}
+
+#chat-window {
+    position: fixed;
+    bottom: 86px;
+    left: 20px;
+    width: 360px;
+    max-width: calc(100% - 40px);
+    height: 520px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 10000;
+    border: 1px solid rgba(164,30,34,0.08);
+    font-family: Arial, sans-serif;
+}
+
+/* Header rojo */
+#chat-header {
+    background: linear-gradient(180deg,#8a1117,#a41e22);
+    color: white;
+    padding: 12px 12px;
+    font-weight: 700;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+}
+
+/* Acciones rápidas (botones) */
+.chat-actions {
+    display:flex;
+    gap:8px;
+    padding: 10px;
+    background: #fff8f8;
+    border-bottom: 1px solid rgba(164,30,34,0.06);
+}
+.chat-actions .action-btn{
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #a41e22;
+    background: #fff;
+    color: #8a1117;
+    font-weight:600;
+    cursor:pointer;
+    font-size:13px;
+}
+.chat-actions .action-btn:active { transform: translateY(1px); }
+
+/* Mensajes */
+#chat-messages {
+    flex: 1;
+    padding: 12px;
+    overflow-y: auto;
+    background: linear-gradient(180deg,#fff,#fff9f9);
+}
+
+/* Burbuja - usuario */
+.user-message {
+    align-self: flex-end;
+    background: linear-gradient(180deg,#fff5f5,#fff);
+    border: 1px solid #a41e22;
+    color: #6e0e13;
+    padding: 10px 12px;
+    border-radius: 12px;
+    max-width: 84%;
+    box-shadow: 0 6px 14px rgba(164,30,34,0.06);
+    margin-bottom: 10px;
+}
+
+/* Burbuja - bot */
+.bot-message {
+    align-self: flex-start;
+    background: #ffffff;
+    border: 1px solid #e6e6e6;
+    color: #222;
+    padding: 10px 12px;
+    border-radius: 12px;
+    max-width: 84%;
+    margin-bottom: 10px;
+}
+
+/* Form */
+#chat-input-container {
+    display:flex;
+    gap:8px;
+    padding: 10px;
+    border-top: 1px solid #eee;
+    background: #fff;
+}
+#chat-input {
+    flex:1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    outline: none;
+}
+#chat-send {
+    background: #8a1117;
+    color:#fff;
+    border:none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor:pointer;
+}
+
+/* pequeño ajuste responsivo */
+@media (max-width:420px){
+    #chat-window{ width: 92%; left: 4%; bottom: 72px; height: 60vh; }
+}

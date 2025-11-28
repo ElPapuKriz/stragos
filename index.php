@@ -2,7 +2,7 @@
 session_start();
 $_SESSION["ruta_absoluta"] = "http://localhost";
 ?>
-
+<!-- comentario prueba -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
